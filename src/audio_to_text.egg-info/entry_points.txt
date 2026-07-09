@@ -1,0 +1,2 @@
+[console_scripts]
+audio-to-text-server = audio_to_text.__main__:main

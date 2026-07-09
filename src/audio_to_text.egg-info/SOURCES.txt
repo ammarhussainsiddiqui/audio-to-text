@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/audio_to_text/__init__.py
+src/audio_to_text/__main__.py
+src/audio_to_text/core.py
+src/audio_to_text/server.py
+src/audio_to_text.egg-info/PKG-INFO
+src/audio_to_text.egg-info/SOURCES.txt
+src/audio_to_text.egg-info/dependency_links.txt
+src/audio_to_text.egg-info/entry_points.txt
+src/audio_to_text.egg-info/requires.txt
+src/audio_to_text.egg-info/top_level.txt

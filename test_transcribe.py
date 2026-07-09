@@ -43,7 +43,7 @@ try:
 except requests.exceptions.ConnectionError:
     print("❌ Error: Cannot connect to server on http://127.0.0.1:8000")
     print("   Make sure the server is running:")
-    print("   python -m uvicorn main:app --port 8000")
+    print("   audio-to-text-server   (or: python -m audio_to_text)")
 except Exception as e:
     print(f"❌ Error: {e}")
     sys.exit(1)

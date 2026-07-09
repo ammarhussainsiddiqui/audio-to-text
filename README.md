@@ -65,7 +65,7 @@ source .venv/bin/activate
 
 python -m pip install --upgrade pip setuptools wheel
 python -m pip install cython
-pip install -r requirements.txt
+pip install -e ".[server]"
 ```
 
 **Linux or using system Python:**
@@ -75,7 +75,25 @@ source .venv/bin/activate
 
 pip install --upgrade pip setuptools wheel
 pip install cython
-pip install -r requirements.txt
+pip install -e ".[server]"
+```
+
+## 📦 Use as a Library
+
+Install just the core (no FastAPI/uvicorn) to call transcription directly from your own code:
+
+```bash
+pip install .
+```
+
+```python
+from audio_to_text import transcribe_file, transcribe_bytes
+
+result = transcribe_file("audio.mp3")
+print(result["language"], result["text"])
+
+with open("audio.mp3", "rb") as f:
+    result = transcribe_bytes(f.read(), suffix=".mp3")
 ```
 
 ## 🏃 Running the Server
@@ -85,7 +103,9 @@ pip install -r requirements.txt
 # Activate venv
 source .venv/bin/activate  # or .venv\Scripts\activate on Windows
 
-# Start server
+# Start server (any of these work)
+audio-to-text-server
+python -m audio_to_text
 python -m uvicorn main:app --port 8000
 
 # Server will be available at: http://127.0.0.1:8000
@@ -300,7 +320,7 @@ git clone <repo>
 cd voice-to-text
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e ".[server]"
 
 # Run with systemd service
 sudo cp voice-to-text.service /etc/systemd/system/
@@ -316,10 +336,8 @@ FROM python:3.11-slim
 RUN apt-get update && apt-get install -y ffmpeg pkg-config && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
 COPY . .
+RUN pip install --no-cache-dir ".[server]"
 
 CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
@@ -362,7 +380,7 @@ sudo chown -R $USER:$USER ~/.cache
 source .venv/bin/activate
 
 # Reinstall requirements
-pip install -r requirements.txt
+pip install -e ".[server]"
 ```
 
 ### Issue: Slow transcription / High memory usage
@@ -376,12 +394,12 @@ gunicorn main:app --workers 2 --worker-class uvicorn.workers.UvicornWorker
 
 ## 📦 Requirements
 
-See [requirements.txt](requirements.txt) for all dependencies:
+See [pyproject.toml](pyproject.toml) for all dependencies:
 
-- **fastapi** - Web framework
-- **uvicorn** - ASGI server
-- **faster-whisper** - Optimized Whisper transcription
-- **python-multipart** - Form parsing
+- **faster-whisper** - Optimized Whisper transcription (core, always installed)
+- **fastapi** - Web framework (`[server]` extra)
+- **uvicorn** - ASGI server (`[server]` extra)
+- **python-multipart** - Form parsing (`[server]` extra)
 
 ## 📄 License
 

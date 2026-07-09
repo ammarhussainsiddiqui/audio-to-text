@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-to-text"
+version = "0.1.0"
+description = "Transcribe audio files to text using faster-whisper, usable as a library or a FastAPI server."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "faster-whisper",
+]
+
+[project.optional-dependencies]
+server = [
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+]
+
+[project.scripts]
+audio-to-text-server = "audio_to_text.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

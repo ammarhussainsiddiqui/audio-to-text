@@ -1,0 +1,6 @@
+faster-whisper
+
+[server]
+fastapi
+uvicorn[standard]
+python-multipart
